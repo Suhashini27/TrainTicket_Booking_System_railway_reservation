@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@300&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+
+
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/assets/css/signup&login_styles.css">
+    
+    <title>RailSync</title>
+    <link href="/assets/img_and_gif/icon.png" rel="icon">
+</head>
+<body>
+
+<div id="content">
+
+	<!-- if the admin signup successfully -->
+    <% if (typeof successMessage !== 'undefined') { %>
+    <div class="alert alert-success" role="alert">
+        <%= successMessage %>
+    </div>
+    <% } %>
+
+	<!-- if the admin already exits -->
+	<% if (typeof errorMessage !== 'undefined') { %>
+	<div class="alert alert-danger" role="alert">
+		<%= errorMessage %>
+	</div>
+	<% } %>
+
+    <div class="topHeading mt-md-1 mt-2">
+    <h2 class="display-4 heading">Admin SignUp</h2>
+    </div>
+
+    <div class="container_topLvl">
+        <div class="main">
+            <div class="container-fluid mt-1">
+                <form action="/adminSignup" method="POST" onsubmit="return validatePassword()">
+
+                    <div class="row">
+                        <div class="col-12 col-md-5 mb-3 ml-md-4 pl-md-4">
+                            <label for="CNIC" class="form-label sub_heading">CNIC:</label>
+                            <input type="text" class="form-control inputs" id="CNIC" name="cnic" placeholder="13 digits" pattern="[0-9]{13}" required>
+                        </div>
+
+                        <div class="col-12 col-md-5 mb-3 ml-md-4 pl-md-4">
+                            <label for="adminname" class="form-label sub_heading">Admin Name:</label>
+                            <input type="text" class="form-control inputs" id="adminname" name="adminname" required>
+                        </div>
+                    </div>
+
+
+                    <div class="row">
+                        <div class="col-12 col-md-5 mb-3 ml-md-4 pl-md-4">
+                            <label for="adminPin" class="form-label sub_heading">PIN:</label>
+                            <input type="password" class="form-control inputs" id="adminPin" name="adminPin" placeholder="4 digits" required>
+                        </div>
+
+						<div class="col-12 col-md-5 mb-3 ml-md-4 pl-md-4">
+                            <label for="confirmAdminPin" class="form-label sub_heading">Confirm PIN:</label>
+                            <input type="password" class="form-control inputs" id="confirmAdminPin" name="confirmAdminPin" placeholder="4 digits" required>
+                        </div>
+
+                        <div class="col-12 col-md-5 mb-3 ml-md-4 pl-md-4">
+                            <label for="PhoneNo" class="form-label sub_heading">Phone No:</label>
+                            <input type="tel" class="form-control inputs" id="PhoneNo" name="phoneNo" placeholder="11 digits" pattern="[0-9]{11}">
+                        </div>
+                    </div>
+
+                    <div class="mb-3 mt-2 pl-md-4 pl-2 form-check">
+                        <input type="checkbox" class="form-check-input ml-md-4 ml-0" id="check1" required>
+                        <label class="form-check-label ml-md-5 ml-4" for="exampleCheck1">I am not a Robot!</label>
+                    </div>
+
+                    <div class="pl-md-4">
+                        <button type="submit" class="btn-submit ml-md-2 ml-0">Signup</button>
+                    </div>
+
+
+
+                </form>
+            </div>
+        </div>
+
+    <!-- Custom Alert Box Structure -->
+    <div id="alertModal" class="alert-modal">
+        <div class="alert-content">
+            <span class="alert-close" onclick="closeAlert()">&times;</span>
+            <p id="alertMessage"></p>
+            <button class="alert-btn" onclick="closeAlert()">OK</button>
+        </div>
+    </div>
+
+
+</div>
+
+</div>
+
+    <script>
+    window.onload = function()
+    {
+        document.getElementById("content").style.opacity = '1'; // Fade in content
+    };
+
+        
+    // Function to open the custom alert box
+    function showAlert(message) {
+        document.getElementById('alertMessage').innerText = message;
+        document.getElementById('alertModal').style.display = 'flex';
+    }
+
+    // Function to close the custom alert box
+    function closeAlert() {
+        document.getElementById('alertModal').style.display = 'none';
+    }
+
+//******************************************
+
+
+
+        function validatePassword() {
+          var pin = document.getElementById("adminPin").value;
+		  var c_pin = document.getElementById("confirmAdminPin").value;
+		  
+          
+          // Check if pins match
+          if (pin !== c_pin) {
+            //alert("Pins donot match! \nEnter same Pins");
+            showAlert("Pins donot match! Please Enter same Pins");
+            return false;
+          }
+
+          // Check if Pin is eaactly 4 digits
+		  const isValid = /^\d{4}$/.test(pin);
+          if (!isValid) {
+          //alert("Pin must be exacly 4 digits only!");
+          showAlert("Pin must be exacly 4 digits only!");
+          return false;
+        }
+        
+          return true;
+        }
+
+         //Script to redirect to the dashboard only if the success message is present
+        // Check if the success message is present
+        <% if (typeof successMessage !== 'undefined') { %>  //if success msg appears only then redirect to dashbaord but after 2 sec delay so that msg can be read by client
+            // Redirect to the dashboard after 2 seconds
+            setTimeout(function() {
+                window.location.href = '/adminDash';
+            }, 3000); // 2sec delay
+        <% } %>
+
+    </script>
+        
+
+</body>
+</html>

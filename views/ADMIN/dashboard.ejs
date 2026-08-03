@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include('./partials/head.ejs') %>
+
+<body>
+<!--# -----------------preloader----------------- -->
+<!-- initially the loader will be displaying -->
+<div id="preloader"></div>  
+<div id="content">  
+
+<%- include('./partials/header.ejs') %>
+<%- include('./partials/sidebar.ejs') %>
+
+<main id="main" class="main">
+
+  <div class="pagetitle dash-title">
+    <h1>Admin Dashboard</h1>
+  </div>
+
+
+  <section class="section contact">
+    
+    <div class="row gy-4">
+      <div class="col-xl-12">
+        <div class="row">
+
+          <div class="col-lg-6">
+            <div class="info-box card">
+              <li class="card-item">
+                <a class="card-link" href="addTrain">
+                  <i class="bi bi-train-front"></i>
+                  <span>Add Train</span>
+                </a>
+              </li>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="info-box card">
+              <li class="card-item">
+                <a class="card-link" href="addCarriage">
+                  <i class="bi bi-node-plus"></i>
+                  <span>Add Carriage</span>
+                </a>
+              </li>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="info-box card">
+              <li class="card-item">
+                <a class="card-link collapsed" href="addStation">
+                  <i class="bi bi-building-add"></i>
+                  <span>Add Station</span>
+                </a>
+              </li>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="info-box card">
+              <li class="card-item">
+                <a class="card-link collapsed" href="addTrack">
+                  <i class="bi bi-bezier2"></i>
+                  <span>Add Track</span>
+                </a>
+              </li>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="info-box card">
+              <li class="card-item">
+                <a class="card-link collapsed" href="addRoute">
+                  <i class="bi bi-calendar-plus"></i>
+                  <span>Add Route</span>
+                </a>
+              </li>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="info-box card">
+              <li class="card-item">
+                <a class="card-link collapsed" href="addCrew">
+                  <i class="bi bi-person-fill-add"></i>
+                  <span>Add Crew</span>
+                </a>
+              </li>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="info-box card">
+              <li class="card-item">
+                <a class="card-link collapsed" href="trainsData">
+                  <i class="bi bi-bus-front"></i>
+                  <span>Trains Data</span>
+                </a>
+              </li>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="info-box card">
+              <li class="card-item">
+                <a class="card-link collapsed" href="stationsAndTracksData">
+                  <i class="bi bi-building"></i>
+                  <span>Stations & Tracks Data</span>
+                </a>
+              </li>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="info-box card">
+              <li class="card-item">
+                <a class="card-link collapsed" href="routesData">
+                  <i class="bi bi-calendar-minus-fill"></i>
+                  <span>Routes Data</span>
+                </a>
+              </li>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="info-box card">
+              <li class="card-item">
+                <a class="card-link collapsed" href="ticketsData">
+                  <i class="bi bi-calendar3"></i>
+                  <span>Tickets Data</span>
+                </a>
+              </li>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="info-box card">
+              <li class="card-item">
+                <a class="card-link collapsed" href="usersAndAdminsData">
+                  <i class="bi bi-people"></i>
+                  <span>Users & Admins Data</span>
+                </a>
+              </li>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="info-box card">
+              <li class="card-item">
+                <a class="card-link collapsed" href="crewData">
+                  <i class="bi bi-database-fill"></i>
+                  <span>Crew Data</span>
+                </a>
+              </li>
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+
+
+
+
+</main>
+
+
+  <%- include('./partials/footer.ejs') %>
+</div>
+
+  <%- include('./partials/script.ejs') %>
+  <script>
+    window.onload = function()
+    {
+    document.getElementById("preloader").style.display='none';
+    document.getElementById("content").style.opacity = '1'; // Fade in content
+    
+    };
+    
+    </script>
+
+</body>
+
+</html>

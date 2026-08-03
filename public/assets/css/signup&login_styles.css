@@ -1,0 +1,468 @@
+body{
+	font-family: 'Inconsolata', monospace;
+	background-color:#000;
+	color:white;
+	min-height: 100vh;
+	/* overflow: hidden; */
+}
+*::selection
+{
+	background-color: transparent;
+}
+input::selection{
+	color:#000;
+	background-color: #d36600;
+	
+}
+
+#content {
+    opacity: 0; 
+    transition: opacity 1s ease-in-out;   /*Add transition for opacity  */
+}
+
+
+/* Hide the default scrollbar */
+::-webkit-scrollbar {
+	width: 10px;
+	height:10px
+  }
+  
+  /* Track */
+  ::-webkit-scrollbar-track {
+	background: #1d1d1d;
+  }
+  
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+	background: #3f3f3f;
+	border-radius: 40px;
+  }
+  
+  /* Handle on hover */
+  ::-webkit-scrollbar-thumb:hover {
+	background: rgb(137, 137, 137);
+  }
+  
+
+.alert {
+    color: #000000;
+    background-color: #333333;
+    border-color: #000000;
+	font-weight: 900;
+	font-family: 'Raleway';
+}
+
+.alert-success {
+    background-color: #09bd00;
+}
+
+.alert-danger {
+    background-color: #9d0500;
+}
+
+/* Darken the background color of input fields filled by Chrome autofill */
+input:-webkit-autofill {
+    background-color: rgb(30, 30, 30) !important; /* Dark gray background */
+    color: rgb(89, 255, 0) !important; /* White text */
+    -webkit-box-shadow: 0 0 0px 9000px rgb(44, 44, 44) inset !important; /* Change the shadow color to match your dark theme */
+}
+
+/* styles for the alert modal */
+.alert-modal {
+	display: none;
+	position: fixed;
+	z-index: 2;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	overflow: auto;
+	background-color: rgba(0, 0, 0, 0.4);
+	justify-content: center;
+	align-items: center;
+  }
+  
+  .alert-content {
+	background-color: #272727;
+	margin: auto;
+	padding: 20px;
+	font-family: 'Comfortaa',sans-serif;
+	border: 2px solid #de6b00;
+	color: #ffffff;
+	width: 80%;
+	max-width: 400px;
+	border-radius: 10px;
+	text-align: center;
+	position: relative;
+  }
+  
+  #alertMessage{
+	padding:50px 0 20px 0;
+  }
+  
+  .alert-close {
+	color: #aaa;
+	position: absolute;
+	top: 10px;
+	right: 20px;
+	font-size: 28px;
+	font-weight: bold;
+	cursor: pointer;
+  }
+  
+  .alert-close:hover {
+	color: #ffffff;
+  }
+  
+  .alert-btn {
+	padding: 10px 20px;
+	font-weight: bold;
+	border: none;
+	cursor: pointer;
+	border-radius: 30px;
+	background-color: #d36600;
+	transition: all 0.3s ease;
+	color: #000;
+	margin-top: 0;
+  }
+  
+  .alert-btn:hover {
+	background-color: #ff820e;
+  }
+
+.container_topLvl{
+display: flex;
+flex-direction: column;
+}
+.main{
+	display:flex;
+	justify-content: center;
+	align-items: center;
+	align-content: center;
+}
+
+.adminLoginContainer{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	align-content: center;
+}
+
+.alert-success, .alert-danger{
+	font-family: 'Roboto Mono',sans-serif;
+	font-weight: 700;
+}
+.container-fluid{
+	align-items: center;
+	align-content: center;
+	border:2px solid rgb(173, 173, 173);
+	border-radius: 12px;
+	padding:2em 3em 2em 3em;
+	margin: 1em 4em ; 
+	background:#101010
+}
+
+.topHeading{
+	padding: 0.2em 0em 0.1em 0em;
+	text-align: center;
+}
+
+.heading{
+	color:#00b3ff;
+}
+.sub_heading{
+	color:#de6b00;
+	font-size: 1.1em;
+	font-weight: 700;
+}
+
+ /* ! not a desired solution */
+/* textarea:focus, input:focus{ 
+	border: none; 
+}  */
+
+.inputs{
+	background-color: #000;
+	outline: none;
+	border: 2px solid #6d6d6d;
+	border-radius: 10px;
+
+}
+.inputs:focus {
+	border-color: #de6b00;
+	-webkit-box-shadow: none;
+	box-shadow: none;
+  }
+
+
+.inputs:enabled{
+	background-color: #000;
+	color:white;
+	font-weight: 600;
+	letter-spacing: 1px;
+	outline: none;
+}
+
+
+
+
+input[type='checkbox'] {
+	width: 6px; 
+	height: 6px; 
+}
+
+ input[type='checkbox']:after {
+	width: 15px;
+	height: 15px;
+	top: -3px;
+	left: -3px;
+	position: relative;
+	background-color: #000;
+	content: '';
+	display: inline-block;
+	visibility: visible;
+	border: 2px solid #727272;
+	border-radius: 20px;
+}
+
+
+
+input[type='checkbox']:checked:after {
+	width: 15px;
+	height: 15px;
+	top: -3px;
+	left: -3px;
+	position: relative;
+	background-color: #de6b00;
+	content: '';
+	display: inline-block;
+	visibility: visible;
+	border: 2.3px solid #000;
+} 
+
+@media (max-width: 450px){
+	input[type='checkbox'] {
+		width: 6px; 
+		height: 6px; 
+	}
+	
+	 input[type='checkbox']:after {
+		width: 15px;
+		height: 15px;
+		top: -3px;
+		left: -2px;
+	}
+		
+	input[type='checkbox']:checked:after {
+		width: 15px;
+		height: 15px;
+		top: -3px;
+		left: -2px;
+	} 
+	
+}
+
+
+.btn-submit{
+	font-size:1em;
+	font-weight: 600;
+	margin-bottom: 0em;
+	background-color: rgb(108, 108, 108);
+	border: none;
+	border-radius: 20px;
+	color: #000;
+	display: inline-block;
+	padding: 0.2em 0.5em;
+	text-decoration: none;
+	transition: background-color 330ms ease-in-out;
+	transition: color 0.75s,border-color 0.45s,box-shadow 0.95s,transform 0.95s;
+	letter-spacing: 3px;
+}
+
+
+.btn-submit:hover, .btn-submit:focus{
+	background-color: #de6b00;
+	color:rgb(0, 0, 0);
+	text-decoration: none;
+	outline: none;
+	transform: translateY(-0.2em);
+    cursor:pointer;
+    box-shadow: 0 0.5em 0.7em -0.4em #de6b00;
+	
+ }
+ .btn-submit:active{
+	transition:all 100ms;
+	background-color: #ff9837;
+	color:#000;
+	transform:scale(1.1,1.1);
+    box-shadow: 0 0.5em 0.7em -0.4em #de6b00;
+ }
+
+
+ .btn-admin {
+	display: inline-block;
+	margin-top: 10px;
+	padding: 10px 10px;
+	background-color: transparent;
+	color: rgb(255, 255, 255);
+	text-align: center;
+	transition: color 0.3s;
+	border: none;
+	font-family: 'playwrite ng modern',sans-serif;
+	font-weight: 300;
+	border-radius: 20px;
+	font-size: 1.2em;
+	cursor: pointer;
+	text-decoration: none;
+}
+.btn-admin:hover {
+	color: #de6b00;
+	border-radius: 20px;
+	border: 2px solid #de6b00;
+	text-decoration: none;
+}
+
+.btn-admin:active {
+	color: #de6b00;
+	border: 2px solid #de6b00;
+	text-decoration: none;
+}
+
+
+.last-inner-container {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+}
+
+.forgetPass-btn-for-lg {
+    color: #00b3ff;
+    font-family: Inconsolata;
+    transition: 0.5s all ease;
+}
+
+.forgetPass-btn-for-lg:hover {
+    text-decoration: none;
+    color: #de6b00;
+    font-size: 1.07em;
+}
+
+.forgetPass-btn-for-lg:active {
+    text-decoration: none;
+    font-size: 0.9em;
+}
+
+.forgetPass-btn-for-sm {
+    color: #00b3ff;
+    font-family: Inconsolata;
+    transition: 0.5s all ease;
+	padding-left: 15px;
+	padding-bottom: 2em;
+	display: none;
+}
+
+.forgetPass-btn-for-sm:hover {
+    text-decoration: none;
+    color: #de6b00;
+    font-size: 1.07em;
+}
+
+.forgetPass-btn-for-sm:active {
+    text-decoration: none;
+    font-size: 0.9em;
+}
+
+.btn-submit {
+    margin-right: 10em; /* Adjust this value for spacing on larger screens */
+}
+
+.login-submit-btn{
+	margin-left:30px;
+}
+
+.signup-submit-btn{
+	margin-left:10px;
+}
+
+
+
+@media (max-width: 768px) { /* Adjust the max-width value based on your needs */
+    .last-inner-container {
+        flex-direction: column;
+        align-items: flex-start; /* Align items to the start of the column */
+    }
+
+    .forgetPass-btn-for-lg {
+		display:none;
+    }
+
+	.forgetPass-btn-for-sm {
+		display:inline;
+    }
+
+    .btn-submit {
+        margin-right: 0;
+    }
+
+	
+	.login-submt-btn{
+		margin-left:15px;
+	}
+
+}
+
+
+
+
+ @media(max-width: 635px)
+ {
+
+	.sub_heading{
+		color:#de6b00;
+		font-size: 1.2em;
+	}
+	body{
+		font-size:0.8em;
+	}
+  .heading{
+	font-size:20px;
+  }
+  .container{
+	margin:5px;
+  }
+
+}
+
+
+@media (max-width: 450px){
+	
+	input::placeholder{
+		font-size: 0.9em;
+	} 
+	
+}
+
+@media (max-width: 365px){
+	
+	input::placeholder{
+		font-size: 0.8em;
+	} 
+	
+}
+
+@media (max-width: 349px){
+	
+	input::placeholder{
+		font-size: 0.7em;
+	} 
+	
+}
+
+@media (max-width: 335px){
+	
+	input::placeholder{
+		font-size: 0.6em;
+	} 
+	
+}
+
